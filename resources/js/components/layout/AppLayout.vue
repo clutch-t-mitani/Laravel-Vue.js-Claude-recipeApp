@@ -48,7 +48,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
-import Sidebar from './Sidebar.vue';
+import Sidebar from '@/components/layout/Sidebar.vue';
 
 // LocalStorage キー
 const SIDEBAR_STATE_KEY = 'sidebar-open-state';

@@ -29,11 +29,21 @@
 				<span class="nav-icon">⚙️</span>
 				<span class="nav-text">設定</span>
 			</div>
+			<div class="nav-item logout-item" @click="handleLogout">
+				<span class="nav-icon">🚪</span>
+				<span class="nav-text">ログアウト</span>
+			</div>
 		</nav>
 	</aside>
 </template>
 
 <script setup>
+import { useAuth } from '@/composables/useAuth';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+const { logout } = useAuth();
+
 // propsを定義
 defineProps({
 	isCollapsed: {
@@ -43,7 +53,18 @@ defineProps({
 });
 
 // emitを定義
-defineEmits(['close', 'toggle']);
+const emit = defineEmits(['close', 'toggle']);
+
+// ログアウト処理
+const handleLogout = async () => {
+	try {
+		await logout();
+		emit('close');
+		router.push('/login');
+	} catch (error) {
+		console.error('ログアウトエラー:', error);
+	}
+};
 </script>
 
 <style scoped>
@@ -208,6 +229,9 @@ defineEmits(['close', 'toggle']);
 
 .sidebar-nav {
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 80px);
 }
 
 .nav-item {
@@ -248,6 +272,17 @@ defineEmits(['close', 'toggle']);
 .nav-item:hover {
   background-color: #e9ecef;
   color: #2c3e50;
+}
+
+.logout-item {
+  margin-top: auto;
+  border-top: 1px solid #dee2e6;
+  padding-top: 16px;
+}
+
+.logout-item:hover {
+  background-color: #ffe5e5;
+  color: #dc3545;
 }
 
 

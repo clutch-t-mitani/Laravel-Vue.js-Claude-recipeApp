@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(composer:*)",
+      "Bash(php artisan vendor:publish:*)",
+      "Bash(./vendor/bin/sail artisan migrate)",
+      "Bash(./vendor/bin/sail artisan make:seeder:*)",
+      "Bash(./vendor/bin/sail artisan db:seed --class=UserSeeder)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
