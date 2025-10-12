@@ -5,7 +5,10 @@
       "Bash(php artisan vendor:publish:*)",
       "Bash(./vendor/bin/sail artisan migrate)",
       "Bash(./vendor/bin/sail artisan make:seeder:*)",
-      "Bash(./vendor/bin/sail artisan db:seed --class=UserSeeder)"
+      "Bash(./vendor/bin/sail artisan db:seed --class=UserSeeder)",
+      "Bash(./vendor/bin/sail artisan make:migration:*)",
+      "Bash(./vendor/bin/sail artisan make:model TestImage)",
+      "Bash(./vendor/bin/sail artisan make:controller:*)"
     ],
     "deny": [],
     "ask": []

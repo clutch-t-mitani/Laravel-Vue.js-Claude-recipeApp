@@ -15,8 +15,6 @@ class ShowUseCase
         // 配列に変換
         $recipeArray = $this->convertRecipeToArray($recipe);
 
-        Log::debug($recipeArray);
-
         return [
             'recipe' => $recipeArray,
             'message' => 'Recipe retrieved successfully'
