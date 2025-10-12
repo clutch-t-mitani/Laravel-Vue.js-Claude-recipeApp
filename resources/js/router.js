@@ -4,9 +4,17 @@ import { useAuth } from '@/composables/useAuth';
 // ページコンポーネントをインポート
 import Login from '@/pages/LoginComponent.vue';
 import Recipe from '@/pages/Recipe/RecipeComponent.vue';
-import RecipeShowComponent from '@/pages/Recipe/RecipeShowComponent.vue';
+import RecipeShow from '@/pages/Recipe/RecipeShowComponent.vue';
+import Image from '@/pages/admin/ImageComponent.vue';
+
 
 const routes = [
+	{
+		path: '/admin/image',
+		name: 'Image',
+		component: Image,
+		meta: { requiresAuth: true }
+	},
 	{
 		path: '/recipes',
 		name: 'Recipe',
@@ -16,7 +24,7 @@ const routes = [
 	{
 		path: '/recipe/:id',
 		name: 'recipe.detail',
-		component: RecipeShowComponent,
+		component: RecipeShow,
 		props: true,
 		meta: { requiresAuth: true }
 	},
@@ -42,7 +50,6 @@ let authInitialized = false;
 
 // ナビゲーションガード
 router.beforeEach(async (to, from, next) => {
-    console.log(to);
 	const { isAuthenticated, fetchUser, user } = useAuth();
 
 	// 初回アクセス時のみ認証状態を確認
